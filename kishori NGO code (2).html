@@ -1,0 +1,984 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Charity Website</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+    
+    .page {
+      display: none;
+      min-height: 100%;
+    }
+    
+    .page.active {
+      display: block;
+    }
+    
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+    
+    .gallery-item {
+      position: relative;
+      padding-bottom: 75%;
+      overflow: hidden;
+      border-radius: 0.5rem;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    
+    .gallery-content {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 50%;
+      height: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+    }
+    
+    .hero-pattern {
+      background-image: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+      background-size: 30px 30px;
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .animate-fadeInUp {
+      animation: fadeInUp 1s ease-out forwards;
+    }
+    
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateX(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+    
+    .animate-slideIn {
+      animation: slideIn 0.8s ease-out forwards;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+    }
+    
+    .animate-float {
+      animation: float 3s ease-in-out infinite;
+    }
+    
+    .card-hover {
+      transition: all 0.3s ease;
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+    
+    .stat-counter {
+      font-weight: bold;
+      font-size: 3rem;
+    }
+    
+    .progress-bar {
+      height: 8px;
+      background-color: #E2E8F0;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #667EEA 0%, #764ba2 100%);
+      transition: width 1s ease-out;
+    }
+    
+    .testimonial-card {
+      position: relative;
+      padding: 2rem;
+      border-left: 4px solid #667EEA;
+    }
+    
+    nav {
+      backdrop-filter: blur(10px);
+      background-color: rgba(45, 55, 72, 0.95);
+    }
+    
+    .impact-number {
+      font-size: 3.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #667EEA 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="w-full min-h-full"><!-- Navigation Bar (Fixed) -->
+   <nav class="w-full fixed top-0 z-50 shadow-lg" style="background-color: #2D3748;">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+     <div id="nav-logo" class="text-2xl font-bold cursor-pointer" style="color: #FFFFFF;" onclick="showPage('home')">
+      NGO
+     </div>
+     <div class="flex gap-6"><a href="#" onclick="showPage('home'); return false;" class="nav-link hover:opacity-80 transition-opacity" style="color: #FFFFFF;">Home</a> <a href="#" onclick="showPage('about'); return false;" class="nav-link hover:opacity-80 transition-opacity" style="color: #FFFFFF;">About Us</a> <a href="#" onclick="showPage('mission'); return false;" class="nav-link hover:opacity-80 transition-opacity" style="color: #FFFFFF;">Mission</a> <a href="#" onclick="showPage('volunteer'); return false;" class="nav-link hover:opacity-80 transition-opacity" style="color: #FFFFFF;">Volunteer</a> <a href="#" onclick="showPage('donate'); return false;" class="nav-link hover:opacity-80 transition-opacity" style="color: #FFFFFF;">Donate</a> <a href="#" onclick="showPage('gallery'); return false;" class="nav-link hover:opacity-80 transition-opacity" style="color: #FFFFFF;">Gallery</a> <a href="#" onclick="showPage('contact'); return false;" class="nav-link hover:opacity-80 transition-opacity" style="color: #FFFFFF;">Contact</a>
+     </div>
+    </div>
+   </nav><!-- HOME PAGE -->
+   <div id="home-page" class="page active" style="padding-top: 72px;">
+    <header class="w-full hero-pattern" style="background: linear-gradient(rgba(45, 55, 72, 0.85), rgba(45, 55, 72, 0.85)), url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=1600&amp;q=80') center/cover no-repeat;">
+     <div class="max-w-7xl mx-auto px-6 py-24">
+      <div class="flex justify-center items-center">
+       <div class="text-center animate-fadeInUp max-w-4xl">
+        <h1 id="hero-title" class="text-7xl font-bold mb-4 leading-tight" style="color: #FFFFFF;">Care and Share Foundation</h1>
+        <p id="hero-tagline" class="text-xl font-bold mb-8 leading-relaxed" style="color: #E2E8F0;">"The more we care, the more we share - The more the world heals."</p>
+        <div class="flex gap-4 mb-12 justify-center"><button onclick="showPage('donate')" class="px-10 py-5 rounded-full font-bold text-xl transition-all hover:opacity-90 hover:scale-110 shadow-lg" style="background: linear-gradient(135deg, #667EEA 0%, #764ba2 100%); color: #FFFFFF;">Support Our Mission</button>
+        </div>
+       </div>
+      </div>
+     </div>
+    </header>
+    <section class="w-full py-20" style="background-color: #EDF2F7;">
+     <div class="max-w-7xl mx-auto px-6">
+      <div class="grid md:grid-cols-3 gap-8">
+       <div class="text-center p-8 rounded-lg shadow-lg card-hover" style="background-color: #FFFFFF;">
+        <div class="text-5xl mb-4 animate-float">
+         📚
+        </div>
+        <h3 class="text-xl font-semibold mb-2" style="color: #2D3748;">Education</h3>
+        <p style="color: #4A5568;">Providing access to quality education for children</p>
+       </div>
+       <div class="text-center p-8 rounded-lg shadow-lg card-hover" style="background-color: #FFFFFF;">
+        <div class="text-5xl mb-4 animate-float" style="animation-delay: 0.2s;">
+         🏥
+        </div>
+        <h3 class="text-xl font-semibold mb-2" style="color: #2D3748;">Healthcare</h3>
+        <p style="color: #4A5568;">Ensuring essential medical services reach everyone</p>
+       </div>
+       <div class="text-center p-8 rounded-lg shadow-lg card-hover" style="background-color: #FFFFFF;">
+        <div class="text-5xl mb-4 animate-float" style="animation-delay: 0.4s;">
+         🌱
+        </div>
+        <h3 class="text-xl font-semibold mb-2" style="color: #2D3748;">Sustainability</h3>
+        <p style="color: #4A5568;">Building sustainable communities for the future</p>
+       </div>
+      </div>
+     </div>
+    </section><!-- Impact Statistics -->
+    <section class="w-full py-20" style="background-color: #FFFFFF;">
+     <div class="max-w-7xl mx-auto px-6">
+      <h2 class="text-4xl font-bold mb-12 text-center" style="color: #2D3748;">Our Impact in Numbers</h2>
+      <div class="grid md:grid-cols-4 gap-8">
+       <div class="text-center p-6">
+        <div class="impact-number mb-2">
+         50K+
+        </div>
+        <p class="text-lg font-semibold" style="color: #4A5568;">Lives Touched</p>
+       </div>
+       <div class="text-center p-6">
+        <div class="impact-number mb-2">
+         120+
+        </div>
+        <p class="text-lg font-semibold" style="color: #4A5568;">Projects Completed</p>
+       </div>
+       <div class="text-center p-6">
+        <div class="impact-number mb-2">
+         30+
+        </div>
+        <p class="text-lg font-semibold" style="color: #4A5568;">Countries Reached</p>
+       </div>
+       <div class="text-center p-6">
+        <div class="impact-number mb-2">
+         500+
+        </div>
+        <p class="text-lg font-semibold" style="color: #4A5568;">Active Volunteers</p>
+       </div>
+      </div>
+     </div>
+    </section><!-- Testimonials -->
+    <section class="w-full py-20" style="background-color: #EDF2F7;">
+     <div class="max-w-7xl mx-auto px-6">
+      <h2 class="text-4xl font-bold mb-12 text-center" style="color: #2D3748;">What People Say</h2>
+      <div class="grid md:grid-cols-2 gap-8">
+       <div class="testimonial-card rounded-lg shadow-lg" style="background-color: #FFFFFF;">
+        <div class="text-4xl mb-4" style="color: #667EEA;">
+         ❝
+        </div>
+        <p class="mb-4 text-lg" style="color: #4A5568;">"The Care and Share Foundation changed my life. Through their education program, I was able to complete my studies and now I'm helping others in my community."</p>
+        <div class="flex items-center gap-4">
+         <div class="w-12 h-12 rounded-full flex items-center justify-center text-2xl" style="background-color: #667EEA;">
+          👤
+         </div>
+         <div>
+          <p class="font-semibold" style="color: #2D3748;">Sarah Johnson</p>
+          <p class="text-sm" style="color: #718096;">Program Beneficiary</p>
+         </div>
+        </div>
+       </div>
+       <div class="testimonial-card rounded-lg shadow-lg" style="background-color: #FFFFFF;">
+        <div class="text-4xl mb-4" style="color: #667EEA;">
+         ❝
+        </div>
+        <p class="mb-4 text-lg" style="color: #4A5568;">"Volunteering with this foundation has been incredibly rewarding. Seeing the direct impact of our work motivates me to do more every day."</p>
+        <div class="flex items-center gap-4">
+         <div class="w-12 h-12 rounded-full flex items-center justify-center text-2xl" style="background-color: #667EEA;">
+          👤
+         </div>
+         <div>
+          <p class="font-semibold" style="color: #2D3748;">Michael Chen</p>
+          <p class="text-sm" style="color: #718096;">Volunteer Coordinator</p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section>
+   </div><!-- ABOUT US PAGE -->
+   <div id="about-page" class="page" style="padding-top: 72px;">
+    <section class="w-full py-20" style="background-color: #FFFFFF;">
+     <div class="max-w-7xl mx-auto px-6">
+      <div class="max-w-3xl mx-auto text-center mb-16">
+       <h2 class="text-5xl font-bold mb-8" style="color: #2D3748;">About Us</h2>
+       <p class="text-lg leading-relaxed mb-8" style="color: #4A5568;">Care and Share Foundation is a dedicated non-profit organization committed to creating positive change in communities around the world. Since our inception, we have worked tirelessly to provide education, healthcare, and sustainable development opportunities to those who need it most.</p>
+       <p class="text-lg leading-relaxed" style="color: #4A5568;">Our team of passionate volunteers and partners work together to implement programs that make a real difference in people's lives. We believe that every person deserves access to basic necessities and opportunities for growth.</p>
+      </div><!-- Our Values -->
+      <div class="grid md:grid-cols-3 gap-8 mb-16">
+       <div class="text-center p-6 rounded-lg card-hover" style="background-color: #EDF2F7;">
+        <div class="text-5xl mb-4">
+         💎
+        </div>
+        <h3 class="text-xl font-semibold mb-3" style="color: #2D3748;">Transparency</h3>
+        <p style="color: #4A5568;">We maintain complete transparency in all our operations and finances</p>
+       </div>
+       <div class="text-center p-6 rounded-lg card-hover" style="background-color: #EDF2F7;">
+        <div class="text-5xl mb-4">
+         🤝
+        </div>
+        <h3 class="text-xl font-semibold mb-3" style="color: #2D3748;">Integrity</h3>
+        <p style="color: #4A5568;">We uphold the highest ethical standards in everything we do</p>
+       </div>
+       <div class="text-center p-6 rounded-lg card-hover" style="background-color: #EDF2F7;">
+        <div class="text-5xl mb-4">
+         🎯
+        </div>
+        <h3 class="text-xl font-semibold mb-3" style="color: #2D3748;">Impact</h3>
+        <p style="color: #4A5568;">We focus on creating measurable, lasting positive change</p>
+       </div>
+      </div><!-- Certifications & Partners -->
+      <div class="text-center py-12" style="background-color: #EDF2F7; border-radius: 12px;">
+       <h3 class="text-2xl font-bold mb-8" style="color: #2D3748;">Certified &amp; Trusted</h3>
+       <div class="flex flex-wrap justify-center items-center gap-8">
+        <div class="text-center">
+         <div class="text-4xl mb-2">
+          ✓
+         </div>
+         <p class="text-sm font-semibold" style="color: #4A5568;">501(c)(3) Certified</p>
+        </div>
+        <div class="text-center">
+         <div class="text-4xl mb-2">
+          🏆
+         </div>
+         <p class="text-sm font-semibold" style="color: #4A5568;">Award Winning</p>
+        </div>
+        <div class="text-center">
+         <div class="text-4xl mb-2">
+          🌟
+         </div>
+         <p class="text-sm font-semibold" style="color: #4A5568;">4-Star Rating</p>
+        </div>
+        <div class="text-center">
+         <div class="text-4xl mb-2">
+          🔒
+         </div>
+         <p class="text-sm font-semibold" style="color: #4A5568;">Secure Donations</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section>
+    <section class="w-full py-20" style="background-color: #EDF2F7;">
+     <div class="max-w-7xl mx-auto px-6">
+      <h2 class="text-4xl font-bold mb-12 text-center" style="color: #2D3748;">Meet Our Volunteers</h2>
+      <div class="grid md:grid-cols-5 gap-8">
+       <div class="text-center"><img id="volunteer-1-image" src="file:///C:/Users/Shivam/Desktop/kishori%20NGO%20website%20(2)/voleenters%20image/mehek%20image%20(2)3.png" alt="Volunteer 1" class="w-32 h-32 mx-auto mb-4 rounded-full object-cover" style="border: 3px solid #667EEA;" onerror="this.src=''; this.alt='Image not available'; this.style.display='none';">
+        <h3 id="volunteer-1-name" class="font-semibold text-lg mb-1" style="color: #2D3748;">Ms. Mahek Singh</h3>
+        <p id="volunteer-1-role" class="text-sm" style="color: #4A5568;">Healthcare Volunteer</p>
+       </div>
+       <div class="text-center"><img id="volunteer-2-image" src="file:///C:/Users/Shivam/Desktop/kishori%20NGO%20website%20(2)/voleenters%20image/kishori%20image%20(3).png" alt="Volunteer 2" class="w-32 h-32 mx-auto mb-4 rounded-full object-cover" style="border: 3px solid #667EEA;" onerror="this.src=''; this.alt='Image not available'; this.style.display='none';">
+        <h3 id="volunteer-2-name" class="font-semibold text-lg mb-1" style="color: #2D3748;">Ms. Kishori Salunkhe</h3>
+        <p id="volunteer-2-role" class="text-sm" style="color: #4A5568;">Education Coordinator</p>
+       </div>
+       <div class="text-center"><img id="volunteer-3-image" src="file:///C:/Users/Shivam/Desktop/kishori%20NGO%20website%20(2)/voleenters%20image/muskan%20parkar%20(2)31.png" alt="Volunteer 3" class="w-32 h-32 mx-auto mb-4 rounded-full object-cover" style="border: 3px solid #667EEA;" onerror="this.src=''; this.alt='Image not available'; this.style.display='none';">
+        <h3 id="volunteer-3-name" class="font-semibold text-lg mb-1" style="color: #2D3748;">Ms. Muskan Parkar</h3>
+        <p id="volunteer-3-role" class="text-sm" style="color: #4A5568;">Fundraising Lead</p>
+       </div>
+       <div class="text-center"><img id="volunteer-4-image" src="file:///C:/Users/Shivam/Desktop/kishori%20NGO%20website%20(2)/voleenters%20image/Mahek%20salmani%20image(2).png" alt="Volunteer 4" class="w-32 h-32 mx-auto mb-4 rounded-full object-cover" style="border: 3px solid #667EEA;" onerror="this.src=''; this.alt='Image not available'; this.style.display='none';">
+        <h3 id="volunteer-4-name" class="font-semibold text-lg mb-1" style="color: #2D3748;">Ms. Mahek Salmani</h3>
+        <p id="volunteer-4-role" class="text-sm" style="color: #4A5568;">Community Outreach</p>
+       </div>
+       <div class="text-center"><img id="volunteer-5-image" src="file:///C:/Users/Shivam/Desktop/kishori%20NGO%20website%20(2)/voleenters%20image/Muskan%20kaldane%20image%20(2).png" alt="Volunteer 5" class="w-32 h-32 mx-auto mb-4 rounded-full object-cover" style="border: 3px solid #667EEA;" onerror="this.src=''; this.alt='Image not available'; this.style.display='none';">
+        <h3 id="volunteer-5-name" class="font-semibold text-lg mb-1" style="color: #2D3748;">Ms. Muskan Kaldane</h3>
+        <p id="volunteer-5-role" class="text-sm" style="color: #4A5568;">Tech Support</p>
+       </div>
+      </div>
+     </div>
+    </section>
+   </div><!-- MISSION PAGE -->
+   <div id="mission-page" class="page" style="padding-top: 72px;">
+    <section class="w-full py-20" style="background-color: #FFFFFF;">
+     <div class="max-w-7xl mx-auto px-6">
+      <div class="max-w-3xl mx-auto text-center">
+       <h2 id="mission-title" class="text-5xl font-bold mb-8" style="color: #2D3748;">Our Mission</h2>
+       <p id="mission-text" class="text-lg leading-relaxed" style="color: #4A5568;">We are dedicated to empowering communities through education, healthcare, and sustainable development. Our goal is to create lasting positive change and provide opportunities for those in need to build better futures for themselves and their families.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8 mt-16">
+       <div class="text-center p-8 rounded-lg shadow-lg card-hover" style="background-color: #EDF2F7;">
+        <div class="text-6xl mb-4">
+         📚
+        </div>
+        <h3 class="text-2xl font-semibold mb-4" style="color: #2D3748;">Education</h3>
+        <p class="mb-4" style="color: #4A5568;">Providing access to quality education for children and adults in underserved communities.</p>
+        <ul class="text-left space-y-2" style="color: #4A5568;">
+         <li>✓ School supplies distribution</li>
+         <li>✓ Adult literacy programs</li>
+         <li>✓ Scholarship opportunities</li>
+         <li>✓ Digital learning centers</li>
+        </ul>
+       </div>
+       <div class="text-center p-8 rounded-lg shadow-lg card-hover" style="background-color: #EDF2F7;">
+        <div class="text-6xl mb-4">
+         🏥
+        </div>
+        <h3 class="text-2xl font-semibold mb-4" style="color: #2D3748;">Healthcare</h3>
+        <p class="mb-4" style="color: #4A5568;">Ensuring essential medical services reach everyone who needs them.</p>
+        <ul class="text-left space-y-2" style="color: #4A5568;">
+         <li>✓ Free health checkups</li>
+         <li>✓ Vaccination programs</li>
+         <li>✓ Medical equipment donation</li>
+         <li>✓ Mental health support</li>
+        </ul>
+       </div>
+       <div class="text-center p-8 rounded-lg shadow-lg card-hover" style="background-color: #EDF2F7;">
+        <div class="text-6xl mb-4">
+         🌱
+        </div>
+        <h3 class="text-2xl font-semibold mb-4" style="color: #2D3748;">Sustainability</h3>
+        <p class="mb-4" style="color: #4A5568;">Building sustainable communities for a better tomorrow.</p>
+        <ul class="text-left space-y-2" style="color: #4A5568;">
+         <li>✓ Clean water initiatives</li>
+         <li>✓ Renewable energy projects</li>
+         <li>✓ Agricultural training</li>
+         <li>✓ Environmental education</li>
+        </ul>
+       </div>
+      </div>
+     </div>
+    </section><!-- Current Projects Progress -->
+    <section class="w-full py-20" style="background-color: #EDF2F7;">
+     <div class="max-w-7xl mx-auto px-6">
+      <h2 class="text-4xl font-bold mb-12 text-center" style="color: #2D3748;">Current Projects</h2>
+      <div class="space-y-8">
+       <div class="p-6 rounded-lg shadow-lg" style="background-color: #FFFFFF;">
+        <div class="flex justify-between items-center mb-3">
+         <h3 class="text-xl font-semibold" style="color: #2D3748;">🏫 School Building Initiative</h3><span class="text-lg font-bold" style="color: #667EEA;">85%</span>
+        </div>
+        <div class="progress-bar">
+         <div class="progress-fill" style="width: 85%;"></div>
+        </div>
+        <p class="mt-3 text-sm" style="color: #4A5568;">Building 5 new schools in rural communities - Target completion: Dec 2024</p>
+       </div>
+       <div class="p-6 rounded-lg shadow-lg" style="background-color: #FFFFFF;">
+        <div class="flex justify-between items-center mb-3">
+         <h3 class="text-xl font-semibold" style="color: #2D3748;">💊 Healthcare Access Program</h3><span class="text-lg font-bold" style="color: #667EEA;">72%</span>
+        </div>
+        <div class="progress-bar">
+         <div class="progress-fill" style="width: 72%;"></div>
+        </div>
+        <p class="mt-3 text-sm" style="color: #4A5568;">Providing medical supplies and training to 20 clinics - Target: Jan 2025</p>
+       </div>
+       <div class="p-6 rounded-lg shadow-lg" style="background-color: #FFFFFF;">
+        <div class="flex justify-between items-center mb-3">
+         <h3 class="text-xl font-semibold" style="color: #2D3748;">🌊 Clean Water Initiative</h3><span class="text-lg font-bold" style="color: #667EEA;">60%</span>
+        </div>
+        <div class="progress-bar">
+         <div class="progress-fill" style="width: 60%;"></div>
+        </div>
+        <p class="mt-3 text-sm" style="color: #4A5568;">Installing water filtration systems in 15 villages - Target: Mar 2025</p>
+       </div>
+      </div>
+     </div>
+    </section>
+   </div><!-- VOLUNTEER PAGE -->
+   <div id="volunteer-page" class="page" style="padding-top: 72px;">
+    <section class="w-full py-20" style="background-color: #FFFFFF;">
+     <div class="max-w-7xl mx-auto px-6">
+      <div class="max-w-3xl mx-auto text-center">
+       <h2 id="volunteer-title" class="text-5xl font-bold mb-8" style="color: #2D3748;">Join Our Team</h2>
+       <p id="volunteer-text" class="text-lg mb-8" style="color: #4A5568;">Become a volunteer and make a direct impact in the lives of those we serve. Whether you can offer a few hours a week or join us for special events, your time and skills are invaluable to our mission.</p><button id="volunteer-button" class="px-8 py-4 rounded-lg font-semibold text-lg transition-all hover:opacity-90 mb-12" style="background-color: #667EEA; color: #FFFFFF;">Become a Volunteer</button>
+       <div class="grid md:grid-cols-2 gap-6 text-left">
+        <div class="p-6 rounded-lg shadow-lg" style="background-color: #EDF2F7;">
+         <div class="text-3xl mb-3">
+          🤝
+         </div>
+         <h4 class="font-semibold text-lg mb-2" style="color: #2D3748;">Community Outreach</h4>
+         <p style="color: #4A5568;">Help organize events and connect with local communities to spread awareness and gather support for our causes.</p>
+        </div>
+        <div class="p-6 rounded-lg shadow-lg" style="background-color: #EDF2F7;">
+         <div class="text-3xl mb-3">
+          👨‍🏫
+         </div>
+         <h4 class="font-semibold text-lg mb-2" style="color: #2D3748;">Teaching &amp; Mentoring</h4>
+         <p style="color: #4A5568;">Share your knowledge and guide the next generation through tutoring, mentorship, and skill development programs.</p>
+        </div>
+        <div class="p-6 rounded-lg shadow-lg" style="background-color: #EDF2F7;">
+         <div class="text-3xl mb-3">
+          💼
+         </div>
+         <h4 class="font-semibold text-lg mb-2" style="color: #2D3748;">Professional Services</h4>
+         <p style="color: #4A5568;">Offer your expertise in various professional fields including legal, medical, accounting, and technology.</p>
+        </div>
+        <div class="p-6 rounded-lg shadow-lg" style="background-color: #EDF2F7;">
+         <div class="text-3xl mb-3">
+          📢
+         </div>
+         <h4 class="font-semibold text-lg mb-2" style="color: #2D3748;">Fundraising</h4>
+         <p style="color: #4A5568;">Help raise awareness and funds for our programs through creative campaigns and community engagement.</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section>
+   </div><!-- DONATE PAGE -->
+   <div id="donate-page" class="page" style="padding-top: 72px;">
+    <section class="w-full py-20" style="background-color: #FFFFFF;">
+     <div class="max-w-7xl mx-auto px-6">
+      <div class="max-w-3xl mx-auto text-center">
+       <h2 id="donation-title" class="text-5xl font-bold mb-8" style="color: #2D3748;">Support Our Cause</h2>
+       <p id="donation-text" class="text-lg mb-8" style="color: #4A5568;">Your generous donations help us continue our vital work. Every contribution, no matter the size, makes a meaningful difference in the lives of those we serve. Together, we can create lasting change.</p>
+       <div class="grid md:grid-cols-3 gap-4 mb-8"><button class="donation-amount p-6 rounded-lg border-2 hover:scale-105 transition-transform" style="border-color: #667EEA; background-color: #FFFFFF;">
+         <div class="text-3xl font-bold mb-2" style="color: #667EEA;">
+          $25
+         </div>
+         <div class="text-sm" style="color: #4A5568;">
+          Feeds a family
+         </div></button> <button class="donation-amount p-6 rounded-lg border-2 hover:scale-105 transition-transform" style="border-color: #667EEA; background-color: #FFFFFF;">
+         <div class="text-3xl font-bold mb-2" style="color: #667EEA;">
+          $50
+         </div>
+         <div class="text-sm" style="color: #4A5568;">
+          School supplies
+         </div></button> <button class="donation-amount p-6 rounded-lg border-2 hover:scale-105 transition-transform" style="border-color: #667EEA; background-color: #FFFFFF;">
+         <div class="text-3xl font-bold mb-2" style="color: #667EEA;">
+          $100
+         </div>
+         <div class="text-sm" style="color: #4A5568;">
+          Medical care
+         </div></button>
+       </div><button id="donate-button" class="px-8 py-4 rounded-lg font-semibold text-lg transition-all hover:opacity-90" style="background-color: #F6AD55; color: #2D3748;">Make a Donation</button>
+       <p class="mt-6 text-sm" style="color: #718096;">🔒 All donations are secure and tax-deductible</p>
+      </div>
+     </div>
+    </section>
+    <section class="w-full py-20" style="background-color: #EDF2F7;">
+     <div class="max-w-7xl mx-auto px-6">
+      <h3 class="text-3xl font-bold mb-8 text-center" style="color: #2D3748;">Where Your Money Goes</h3>
+      <div class="grid md:grid-cols-4 gap-6">
+       <div class="text-center p-6 rounded-lg" style="background-color: #FFFFFF;">
+        <div class="text-5xl font-bold mb-2" style="color: #667EEA;">
+         70%
+        </div>
+        <p style="color: #4A5568;">Direct Programs</p>
+       </div>
+       <div class="text-center p-6 rounded-lg" style="background-color: #FFFFFF;">
+        <div class="text-5xl font-bold mb-2" style="color: #667EEA;">
+         20%
+        </div>
+        <p style="color: #4A5568;">Operations</p>
+       </div>
+       <div class="text-center p-6 rounded-lg" style="background-color: #FFFFFF;">
+        <div class="text-5xl font-bold mb-2" style="color: #667EEA;">
+         8%
+        </div>
+        <p style="color: #4A5568;">Fundraising</p>
+       </div>
+       <div class="text-center p-6 rounded-lg" style="background-color: #FFFFFF;">
+        <div class="text-5xl font-bold mb-2" style="color: #667EEA;">
+         2%
+        </div>
+        <p style="color: #4A5568;">Administration</p>
+       </div>
+      </div>
+     </div>
+    </section>
+   </div><!-- GALLERY PAGE -->
+   <div id="gallery-page" class="page" style="padding-top: 72px;">
+    <section class="w-full py-20" style="background-color: #FFFFFF;">
+     <div class="max-w-7xl mx-auto px-6">
+      <h2 class="text-5xl font-bold mb-12 text-center" style="color: #2D3748;">Our Impact</h2>
+      <div class="gallery-grid">
+       <div>
+        <div class="gallery-item"><img id="gallery-image-1" src="" alt="Gallery Image 1" class="gallery-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+         <div class="gallery-content" style="display: none;">
+          
+         </div>
+        </div>
+        <h3 id="gallery-caption-1" class="mt-4 text-lg font-semibold text-center" style="color: #2D3748;">Community Building</h3>
+        <p id="gallery-description-1" class="mt-2 text-center" style="color: #4A5568;">Bringing families together through our programs</p>
+       </div>
+       <div>
+        <div class="gallery-item" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);style="width:300px; height:200px; object-fit:cover; border-radius:12px;" "><img id="gallery-image-2" src="" alt="Gallery Image 2" class="gallery-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+         <div class="gallery-content" style="display: none;">
+          
+         </div>
+        </div>
+        <h3 id="gallery-caption-2" class="mt-4 text-lg font-semibold text-center" style="color: #2D3748;">Education for All</h3>
+        <p id="gallery-description-2" class="mt-2 text-center" style="color: #4A5568;">Building schools in remote areas</p>
+       </div>
+       <div>
+        <div class="gallery-item" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);"><img id="gallery-image-3 alt="Gallery Image 3" class="gallery-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+         <div class="gallery-content" style="display: none;">
+          
+         </div>
+        </div>
+        <h3 id="gallery-caption-3" class="mt-4 text-lg font-semibold text-center" style="color: #2D3748;">Scholarship Programs</h3>
+        <p id="gallery-description-3" class="mt-2 text-center" style="color: #4A5568;">Supporting bright students achieve their dreams</p>
+       </div>
+       <div>
+        <div class="gallery-item" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);"><img id="gallery-image-4" src="file:///C:/Users/Shivam/Desktop/kishori%20website%20ngo%203/voleenters%20image/Gemini_Generated_Image_o10ij7o10ij7o10i.png" alt="Gallery Image 4" class="gallery-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+         <div class="gallery-content" style="display: none;">
+          
+         </div>
+        </div>
+        <h3 id="gallery-caption-4" class="mt-4 text-lg font-semibold text-center" style="color: #2D3748;">Healthcare Initiatives</h3>
+        <p id="gallery-description-4" class="mt-2 text-center" style="color: #4A5568;">Providing medical care to underserved communities</p>
+       </div>
+       <div>
+        <div class="gallery-item" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);"><img id="gallery-image-5" src="" alt="Gallery Image 5" class="gallery-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+         <div class="gallery-content" style="display: none;">
+          
+         </div>
+        </div>
+        <h3 id="gallery-caption-5" class="mt-4 text-lg font-semibold text-center" style="color: #2D3748;">Global Impact</h3>
+        <p id="gallery-description-5" class="mt-2 text-center" style="color: #4A5568;">Reaching communities across 30 countries</p>
+       </div>
+       <div>
+        <div class="gallery-item" style="background: linear-gradient(135deg, #30cfd0 0%, #330867 100%); "><img id="gallery-image-6" src="" alt="Gallery Image 6" class="gallery-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+         <div class="gallery-content" style="display: none;">
+          
+         </div>
+        </div>
+        <h3 id="gallery-caption-6" class="mt-4 text-lg font-semibold text-center" style="color: #2D3748;">Hope &amp; Change</h3>
+        <p id="gallery-description-6" class="mt-2 text-center" style="color: #4A5568;">Creating brighter futures together</p>
+       </div>
+       <div>
+        <div class="gallery-item" style="background: linear-gradient(135deg, #ff9a56 0%, #ff6a88 100%);"><img id="gallery-image-7" src="" alt="Gallery Image 7" class="gallery-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+         <div class="gallery-content" style="display: none;">
+          
+         </div>
+        </div>
+        <h3 id="gallery-caption-7" class="mt-4 text-lg font-semibold text-center" style="color: #2D3748;">Helping Hands</h3>
+        <p id="gallery-description-7" class="mt-2 text-center" style="color: #4A5568;">Volunteer efforts making a difference</p>
+       </div>
+       <div>
+        <div class="gallery-item" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);"><img id="gallery-image-8" src="" alt="Gallery Image 8" class="gallery-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+         <div class="gallery-content" style="display: none;">
+          
+         </div>
+        </div>
+        <h3 id="gallery-caption-8" class="mt-4 text-lg font-semibold text-center" style="color: #2D3748;">Success Stories</h3>
+        <p id="gallery-description-8" class="mt-2 text-center" style="color: #4A5568;">Celebrating achievements and milestones</p>
+       </div>
+      </div>
+     </div>
+    </section>
+
+   </div><!-- CONTACT PAGE -->
+   <div id="contact-page" class="page" style="padding-top: 72px;">
+    <section class="w-full py-20" style="background-color: #FFFFFF;">
+     <div class="max-w-7xl mx-auto px-6">
+      <div class="max-w-3xl mx-auto text-center">
+       <h2 class="text-5xl font-bold mb-8" style="color: #2D3748;">Contact Us</h2>
+       <p class="text-lg mb-12" style="color: #4A5568;">Have questions or want to get involved? We'd love to hear from you!</p>
+       <div class="grid md:grid-cols-3 gap-8 text-center mb-12">
+        <div class="p-6 rounded-lg shadow-lg card-hover" style="background-color: #EDF2F7;">
+         <div class="text-4xl mb-4">
+          📧
+         </div>
+         <h3 class="font-semibold text-lg mb-2" style="color: #2D3748;">Email</h3>
+         <p style="color: #4A5568;">info@careandsharefoundation.org</p>
+        </div>
+        <div class="p-6 rounded-lg shadow-lg card-hover" style="background-color: #EDF2F7;">
+         <div class="text-4xl mb-4">
+          📱
+         </div>
+         <h3 class="font-semibold text-lg mb-2" style="color: #2D3748;">Phone</h3>
+         <p style="color: #4A5568;">+1 (555) 123-4567</p>
+        </div>
+        <div class="p-6 rounded-lg shadow-lg card-hover" style="background-color: #EDF2F7;">
+         <div class="text-4xl mb-4">
+          📍
+         </div>
+         <h3 class="font-semibold text-lg mb-2" style="color: #2D3748;">Address</h3>
+         <p style="color: #4A5568;">123 Care Street, City, State 12345</p>
+        </div>
+       </div><!-- Office Hours -->
+       <div class="mb-12 p-6 rounded-lg" style="background-color: #EDF2F7;">
+        <h3 class="text-xl font-semibold mb-4" style="color: #2D3748;">Office Hours</h3>
+        <div class="grid md:grid-cols-2 gap-4 text-left max-w-2xl mx-auto">
+         <div class="flex justify-between"><span style="color: #4A5568;">Monday - Friday:</span> <span class="font-semibold" style="color: #2D3748;">9:00 AM - 6:00 PM</span>
+         </div>
+         <div class="flex justify-between"><span style="color: #4A5568;">Saturday:</span> <span class="font-semibold" style="color: #2D3748;">10:00 AM - 4:00 PM</span>
+         </div>
+         <div class="flex justify-between"><span style="color: #4A5568;">Sunday:</span> <span class="font-semibold" style="color: #2D3748;">Closed</span>
+         </div>
+         <div class="flex justify-between"><span style="color: #4A5568;">Emergency Line:</span> <span class="font-semibold" style="color: #2D3748;">24/7 Available</span>
+         </div>
+        </div>
+       </div>
+       <div class="p-8 rounded-lg text-left shadow-lg" style="background-color: #EDF2F7;">
+        <h3 class="text-2xl font-semibold mb-6 text-center" style="color: #2D3748;">Send us a Message</h3>
+        <form id="contact-form" class="space-y-4">
+         <div><label for="name" class="block mb-2 font-medium" style="color: #2D3748;">Name</label> <input type="text" id="name" required class="w-full px-4 py-3 rounded-lg border" style="border-color: #CBD5E0; background-color: #FFFFFF;">
+         </div>
+         <div><label for="email" class="block mb-2 font-medium" style="color: #2D3748;">Email</label> <input type="email" id="email" required class="w-full px-4 py-3 rounded-lg border" style="border-color: #CBD5E0; background-color: #FFFFFF;">
+         </div>
+         <div><label for="message" class="block mb-2 font-medium" style="color: #2D3748;">Message</label> <textarea id="message" required rows="5" class="w-full px-4 py-3 rounded-lg border" style="border-color: #CBD5E0; background-color: #FFFFFF;"></textarea>
+         </div><button type="submit" class="w-full px-8 py-4 rounded-lg font-semibold text-lg transition-all hover:opacity-90" style="background-color: #667EEA; color: #FFFFFF;">Send Message</button>
+         <div id="form-message" class="text-center mt-4" style="display: none;"></div>
+        </form>
+       </div>
+      </div>
+     </div>
+    </section>
+   </div><!-- Newsletter Section -->
+   <section class="w-full py-16" style="background: linear-gradient(135deg, #667EEA 0%, #764ba2 100%);">
+    <div class="max-w-4xl mx-auto px-6 text-center">
+     <h2 class="text-4xl font-bold mb-4" style="color: #FFFFFF;">Stay Connected</h2>
+     <p class="text-lg mb-8" style="color: #E2E8F0;">Subscribe to our newsletter for updates on our projects and impact stories</p>
+     <form id="newsletter-form" class="flex flex-col md:flex-row gap-4 max-w-2xl mx-auto"><input type="email" id="newsletter-email" required placeholder="Enter your email address" class="flex-1 px-6 py-4 rounded-lg text-lg" style="border: 2px solid #FFFFFF; background-color: #FFFFFF; color: #2D3748;"> <button type="submit" class="px-8 py-4 rounded-lg font-semibold text-lg transition-all hover:opacity-90" style="background-color: #F6AD55; color: #2D3748;">Subscribe</button>
+     </form>
+     <div id="newsletter-message" class="mt-4" style="display: none; color: #FFFFFF;"></div>
+    </div>
+   </section><!-- Footer -->
+   <footer class="w-full py-12" style="background-color: #2D3748;">
+    <div class="max-w-7xl mx-auto px-6">
+     <div class="grid md:grid-cols-4 gap-8 mb-8">
+      <div>
+       <div class="text-2xl font-bold mb-4" style="color: #FFFFFF;">
+        Care and Share Foundation
+       </div>
+       <p id="footer-text" style="color: #E2E8F0;">Creating positive change, one community at a time</p>
+      </div>
+      <div>
+       <h4 class="text-lg font-semibold mb-4" style="color: #FFFFFF;">Quick Links</h4>
+       <div class="space-y-2"><a href="#" onclick="showPage('about'); return false;" class="block hover:opacity-80 transition-opacity" style="color: #E2E8F0;">About Us</a> <a href="#" onclick="showPage('mission'); return false;" class="block hover:opacity-80 transition-opacity" style="color: #E2E8F0;">Our Mission</a> <a href="#" onclick="showPage('volunteer'); return false;" class="block hover:opacity-80 transition-opacity" style="color: #E2E8F0;">Volunteer</a> <a href="#" onclick="showPage('donate'); return false;" class="block hover:opacity-80 transition-opacity" style="color: #E2E8F0;">Donate</a>
+       </div>
+      </div>
+      <div>
+       <h4 class="text-lg font-semibold mb-4" style="color: #FFFFFF;">Resources</h4>
+       <div class="space-y-2"><a href="#" class="block hover:opacity-80 transition-opacity" style="color: #E2E8F0;">Annual Reports</a> <a href="#" class="block hover:opacity-80 transition-opacity" style="color: #E2E8F0;">Impact Stories</a> <a href="#" class="block hover:opacity-80 transition-opacity" style="color: #E2E8F0;">Press Kit</a> <a href="#" class="block hover:opacity-80 transition-opacity" style="color: #E2E8F0;">Careers</a>
+       </div>
+      </div>
+      <div>
+       <h4 class="text-lg font-semibold mb-4" style="color: #FFFFFF;">Connect With Us</h4>
+       <div class="flex gap-4 mb-4"><a href="#" class="text-3xl hover:opacity-80 transition-opacity">📧</a> <a href="#" class="text-3xl hover:opacity-80 transition-opacity">📱</a> <a href="#" class="text-3xl hover:opacity-80 transition-opacity">🌐</a> <a href="#" class="text-3xl hover:opacity-80 transition-opacity">💬</a>
+       </div>
+       <p class="text-sm" style="color: #E2E8F0;">Tax ID: 12-3456789</p>
+      </div>
+     </div>
+     <div class="border-t pt-6 text-center" style="border-color: #4A5568;">
+      <p class="text-sm" style="color: #A0AEC0;">© 2024 Care and Share Foundation. All rights reserved. | <a href="#" class="hover:opacity-80" style="color: #A0AEC0;">Privacy Policy</a> | <a href="#" class="hover:opacity-80" style="color: #A0AEC0;">Terms of Service</a></p>
+     </div>
+    </div>
+   </footer>
+  </div>
+  <script>
+    const defaultConfig = {
+      background_color: "#2D3748",
+      surface_color: "#EDF2F7",
+      text_color: "#2D3748",
+      primary_action_color: "#667EEA",
+      secondary_action_color: "#F6AD55",
+      organization_name: "Care and Share Foundation",
+      tagline: "\"The more we care, the more we share - The more the world heals.\"",
+      mission_title: "Our Mission",
+      mission_text: "We are dedicated to empowering communities through education, healthcare, and sustainable development. Our goal is to create lasting positive change and provide opportunities for those in need to build better futures for themselves and their families.",
+      volunteer_title: "Join Our Team",
+      volunteer_text: "Become a volunteer and make a direct impact in the lives of those we serve. Whether you can offer a few hours a week or join us for special events, your time and skills are invaluable to our mission.",
+      volunteer_button: "Become a Volunteer",
+      volunteer_1_name: "Ms. Mahek Singh",
+      volunteer_1_role: "Healthcare Volunteer",
+      volunteer_1_image: "https://via.placeholder.com/150/667eea/ffffff?text=MS",
+      volunteer_2_name: "Ms. Kishori Salunkhe",
+      volunteer_2_role: "Education Coordinator",
+      volunteer_2_image: "https://via.placeholder.com/150/f093fb/ffffff?text=KS",
+      volunteer_3_name: "Ms. Muskan Parkar",
+      volunteer_3_role: "Fundraising Lead",
+      volunteer_3_image: "https://via.placeholder.com/150/4facfe/ffffff?text=MP",
+      volunteer_4_name: "Ms. Mahek Salmani",
+      volunteer_4_role: "Community Outreach",
+      volunteer_4_image: "https://via.placeholder.com/150/43e97b/ffffff?text=MS",
+      volunteer_5_name: "Ms. Muskan Kaldane",
+      volunteer_5_role: "Tech Support",
+      volunteer_5_image: "https://via.placeholder.com/150/fa709a/ffffff?text=MK",
+      donation_title: "Support Our Cause",
+      donation_text: "Your generous donations help us continue our vital work. Every contribution, no matter the size, makes a meaningful difference in the lives of those we serve. Together, we can create lasting change.",
+      donation_button: "Make a Donation",
+      footer_text: "Creating positive change, one community at a time",
+      font_family: "system-ui",
+      font_size: 16
+    };
+
+    function showPage(pageName) {
+      const pages = document.querySelectorAll('.page');
+      pages.forEach(page => page.classList.remove('active'));
+      
+      const targetPage = document.getElementById(pageName + '-page');
+      if (targetPage) {
+        targetPage.classList.add('active');
+        window.scrollTo(0, 0);
+      }
+    }
+
+    async function onConfigChange(config) {
+      const baseFontStack = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      const customFont = config.font_family || defaultConfig.font_family;
+      const fontFamily = `${customFont}, ${baseFontStack}`;
+      const baseSize = config.font_size || defaultConfig.font_size;
+      
+      document.body.style.fontFamily = fontFamily;
+      
+      const textElements = document.querySelectorAll('h1, h2, h3, h4, p');
+      textElements.forEach(el => {
+        if (el.tagName === 'H1') {
+          el.style.fontSize = `${baseSize * 2.5}px`;
+        } else if (el.tagName === 'H2') {
+          el.style.fontSize = `${baseSize * 1.75}px`;
+        } else if (el.tagName === 'H3') {
+          el.style.fontSize = `${baseSize * 1.25}px`;
+        } else if (el.tagName === 'H4') {
+          el.style.fontSize = `${baseSize * 1.1}px`;
+        } else {
+          el.style.fontSize = `${baseSize}px`;
+        }
+      });
+      
+      const heroTagline = document.getElementById('hero-tagline');
+      if (heroTagline) {
+        heroTagline.style.fontSize = `${baseSize * 1.25}px`;
+      }
+      
+      document.getElementById('nav-logo').textContent = "NGO";
+      document.getElementById('hero-title').textContent = config.organization_name || defaultConfig.organization_name;
+      document.getElementById('hero-tagline').textContent = config.tagline || defaultConfig.tagline;
+      document.getElementById('mission-title').textContent = config.mission_title || defaultConfig.mission_title;
+      document.getElementById('mission-text').textContent = config.mission_text || defaultConfig.mission_text;
+      document.getElementById('volunteer-title').textContent = config.volunteer_title || defaultConfig.volunteer_title;
+      document.getElementById('volunteer-text').textContent = config.volunteer_text || defaultConfig.volunteer_text;
+      document.getElementById('volunteer-button').textContent = config.volunteer_button || defaultConfig.volunteer_button;
+      document.getElementById('volunteer-1-name').textContent = config.volunteer_1_name || defaultConfig.volunteer_1_name;
+      document.getElementById('volunteer-1-role').textContent = config.volunteer_1_role || defaultConfig.volunteer_1_role;
+      document.getElementById('volunteer-1-image').src = config.volunteer_1_image || defaultConfig.volunteer_1_image;
+      document.getElementById('volunteer-2-name').textContent = config.volunteer_2_name || defaultConfig.volunteer_2_name;
+      document.getElementById('volunteer-2-role').textContent = config.volunteer_2_role || defaultConfig.volunteer_2_role;
+      document.getElementById('volunteer-2-image').src = config.volunteer_2_image || defaultConfig.volunteer_2_image;
+      document.getElementById('volunteer-3-name').textContent = config.volunteer_3_name || defaultConfig.volunteer_3_name;
+      document.getElementById('volunteer-3-role').textContent = config.volunteer_3_role || defaultConfig.volunteer_3_role;
+      document.getElementById('volunteer-3-image').src = config.volunteer_3_image || defaultConfig.volunteer_3_image;
+      document.getElementById('volunteer-4-name').textContent = config.volunteer_4_name || defaultConfig.volunteer_4_name;
+      document.getElementById('volunteer-4-role').textContent = config.volunteer_4_role || defaultConfig.volunteer_4_role;
+      document.getElementById('volunteer-4-image').src = config.volunteer_4_image || defaultConfig.volunteer_4_image;
+      document.getElementById('volunteer-5-name').textContent = config.volunteer_5_name || defaultConfig.volunteer_5_name;
+      document.getElementById('volunteer-5-role').textContent = config.volunteer_5_role || defaultConfig.volunteer_5_role;
+      document.getElementById('volunteer-5-image').src = config.volunteer_5_image || defaultConfig.volunteer_5_image;
+      document.getElementById('donation-title').textContent = config.donation_title || defaultConfig.donation_title;
+      document.getElementById('donation-text').textContent = config.donation_text || defaultConfig.donation_text;
+      document.getElementById('donate-button').textContent = config.donation_button || defaultConfig.donation_button;
+      document.getElementById('footer-text').textContent = config.footer_text || defaultConfig.footer_text;
+      
+      document.getElementById('volunteer-button').style.backgroundColor = config.primary_action_color || defaultConfig.primary_action_color;
+      document.getElementById('donate-button').style.backgroundColor = config.secondary_action_color || defaultConfig.secondary_action_color;
+      
+      const donationAmounts = document.querySelectorAll('.donation-amount');
+      donationAmounts.forEach(btn => {
+        btn.style.borderColor = config.primary_action_color || defaultConfig.primary_action_color;
+        btn.querySelector('.text-3xl').style.color = config.primary_action_color || defaultConfig.primary_action_color;
+      });
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (value) => {
+                config.background_color = value;
+                window.elementSdk.setConfig({ background_color: value });
+              }
+            },
+            {
+              get: () => config.surface_color || defaultConfig.surface_color,
+              set: (value) => {
+                config.surface_color = value;
+                window.elementSdk.setConfig({ surface_color: value });
+              }
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => {
+                config.text_color = value;
+                window.elementSdk.setConfig({ text_color: value });
+              }
+            },
+            {
+              get: () => config.primary_action_color || defaultConfig.primary_action_color,
+              set: (value) => {
+                config.primary_action_color = value;
+                window.elementSdk.setConfig({ primary_action_color: value });
+              }
+            },
+            {
+              get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+              set: (value) => {
+                config.secondary_action_color = value;
+                window.elementSdk.setConfig({ secondary_action_color: value });
+              }
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => config.font_family || defaultConfig.font_family,
+            set: (value) => {
+              config.font_family = value;
+              window.elementSdk.setConfig({ font_family: value });
+            }
+          },
+          fontSizeable: {
+            get: () => config.font_size || defaultConfig.font_size,
+            set: (value) => {
+              config.font_size = value;
+              window.elementSdk.setConfig({ font_size: value });
+            }
+          }
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ["organization_name", config.organization_name || defaultConfig.organization_name],
+          ["tagline", config.tagline || defaultConfig.tagline],
+          ["mission_title", config.mission_title || defaultConfig.mission_title],
+          ["mission_text", config.mission_text || defaultConfig.mission_text],
+          ["volunteer_title", config.volunteer_title || defaultConfig.volunteer_title],
+          ["volunteer_text", config.volunteer_text || defaultConfig.volunteer_text],
+          ["volunteer_button", config.volunteer_button || defaultConfig.volunteer_button],
+          ["volunteer_1_name", config.volunteer_1_name || defaultConfig.volunteer_1_name],
+          ["volunteer_1_role", config.volunteer_1_role || defaultConfig.volunteer_1_role],
+          ["volunteer_1_image", config.volunteer_1_image || defaultConfig.volunteer_1_image],
+          ["volunteer_2_name", config.volunteer_2_name || defaultConfig.volunteer_2_name],
+          ["volunteer_2_role", config.volunteer_2_role || defaultConfig.volunteer_2_role],
+          ["volunteer_2_image", config.volunteer_2_image || defaultConfig.volunteer_2_image],
+          ["volunteer_3_name", config.volunteer_3_name || defaultConfig.volunteer_3_name],
+          ["volunteer_3_role", config.volunteer_3_role || defaultConfig.volunteer_3_role],
+          ["volunteer_3_image", config.volunteer_3_image || defaultConfig.volunteer_3_image],
+          ["volunteer_4_name", config.volunteer_4_name || defaultConfig.volunteer_4_name],
+          ["volunteer_4_role", config.volunteer_4_role || defaultConfig.volunteer_4_role],
+          ["volunteer_4_image", config.volunteer_4_image || defaultConfig.volunteer_4_image],
+          ["volunteer_5_name", config.volunteer_5_name || defaultConfig.volunteer_5_name],
+          ["volunteer_5_role", config.volunteer_5_role || defaultConfig.volunteer_5_role],
+          ["volunteer_5_image", config.volunteer_5_image || defaultConfig.volunteer_5_image],
+          ["donation_title", config.donation_title || defaultConfig.donation_title],
+          ["donation_text", config.donation_text || defaultConfig.donation_text],
+          ["donation_button", config.donation_button || defaultConfig.donation_button],
+          ["footer_text", config.footer_text || defaultConfig.footer_text]
+        ])
+      });
+    }
+    
+    document.getElementById('volunteer-button').addEventListener('click', () => {
+      const messageDiv = document.createElement('div');
+      messageDiv.className = 'fixed top-20 right-6 p-4 rounded-lg shadow-lg';
+      messageDiv.style.backgroundColor = '#48BB78';
+      messageDiv.style.color = '#FFFFFF';
+      messageDiv.textContent = 'Thank you for your interest! This is a demo. In a real site, this would open a volunteer form.';
+      document.body.appendChild(messageDiv);
+      setTimeout(() => messageDiv.remove(), 5000);
+    });
+    
+    document.getElementById('donate-button').addEventListener('click', () => {
+      const messageDiv = document.createElement('div');
+      messageDiv.className = 'fixed top-20 right-6 p-4 rounded-lg shadow-lg';
+      messageDiv.style.backgroundColor = '#48BB78';
+      messageDiv.style.color = '#FFFFFF';
+      messageDiv.textContent = 'Thank you for your support! This is a demo. In a real site, this would redirect to a secure payment portal.';
+      document.body.appendChild(messageDiv);
+      setTimeout(() => messageDiv.remove(), 5000);
+    });
+    
+    document.querySelectorAll('.donation-amount').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const messageDiv = document.createElement('div');
+        messageDiv.className = 'fixed top-20 right-6 p-4 rounded-lg shadow-lg';
+        messageDiv.style.backgroundColor = '#48BB78';
+        messageDiv.style.color = '#FFFFFF';
+        messageDiv.textContent = 'Thank you for selecting an amount! This is a demo. In a real site, this would proceed to checkout.';
+        document.body.appendChild(messageDiv);
+        setTimeout(() => messageDiv.remove(), 5000);
+      });
+    });
+    
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const messageDiv = document.getElementById('form-message');
+      messageDiv.style.display = 'block';
+      messageDiv.style.color = '#48BB78';
+      messageDiv.textContent = `Thank you for your message, ${name}! This is a demo. In a real site, your message would be sent to our team.`;
+      document.getElementById('contact-form').reset();
+      setTimeout(() => { messageDiv.style.display = 'none'; }, 5000);
+    });
+
+    document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('newsletter-email').value;
+      const messageDiv = document.getElementById('newsletter-message');
+      messageDiv.style.display = 'block';
+      messageDiv.textContent = `✓ Thank you! ${email} has been added to our newsletter. This is a demo site.`;
+      document.getElementById('newsletter-form').reset();
+      setTimeout(() => { messageDiv.style.display = 'none'; }, 5000);
+    });
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a734e01b1868492',t:'MTc2NDU5OTY2MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
